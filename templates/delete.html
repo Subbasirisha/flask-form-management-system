@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Entries - Form Management System</title>
+</head>
+<body>
+    <h1>Delete Entries</h1>
+
+    <!-- Navigation -->
+    <p>
+        <a href="/">Home</a> |
+        <a href="/view">View Entries</a> |
+        <a href="/delete">Delete Entries</a>
+    </p>
+
+    <hr>
+
+    <!-- Search and Filter Form -->
+    <h2>Search and Filter</h2>
+    <form method="get">
+        <p>
+            <label>Search by Name or Email:</label><br>
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Enter name or email">
+        </p>
+        <p>
+            <label>Age Range:</label><br>
+            Min Age: <input type="number" name="min_age" value="{{ min_age }}" min="1" max="120" style="width: 80px;">
+            Max Age: <input type="number" name="max_age" value="{{ max_age }}" min="1" max="120" style="width: 80px;">
+        </p>
+        <p>
+            <input type="submit" value="Apply Filters">
+            <a href="/delete">Clear Filters</a>
+        </p>
+    </form>
+
+    <hr>
+
+    <h2>Select Entry to Delete</h2>
+
+    {% if forms %}
+        <p><strong>Showing {{ forms|length }} entries</strong></p>
+        {% for form in forms %}
+        <div style="border: 1px solid red; margin: 10px; padding: 10px;">
+            <h3>Entry #{{ form.id }}</h3>
+            <p><strong>Name:</strong> {{ form.name }}</p>
+            <p><strong>Email:</strong> {{ form.email }}</p>
+            <p><strong>Age:</strong> {{ form.age }}</p>
+            <p><strong>Address:</strong> {{ form.address }}</p>
+            <p><strong>Phone Number:</strong> {{ form.phone }}</p>
+            <p>
+                <a href="/delete/{{ form.id }}"
+                   onclick="return confirm('Are you sure you want to delete this entry?')">
+                   <strong>DELETE</strong>
+                </a>
+            </p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No entries to delete. <a href="/">Add some entries first!</a></p>
+    {% endif %}
+
+</body>
+</html>

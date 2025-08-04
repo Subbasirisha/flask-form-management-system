@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Management System</title>
+</head>
+<body>
+    <h1>Form Management System</h1>
+
+    <!-- Navigation -->
+    <p>
+        <a href="/">Home</a> |
+        <a href="/view">View Entries</a> |
+        <a href="/delete">Delete Entries</a>
+    </p>
+
+    <hr>
+
+    <!-- Form to add new entries -->
+    <h2>Add New Entry</h2>
+    <form action="/add" method="post">
+        <p>
+            <label>Name:</label><br>
+            <input type="text" name="name" required>
+        </p>
+        <p>
+            <label>Email:</label><br>
+            <input type="email" name="email" required>
+        </p>
+        <p>
+            <label>Age:</label><br>
+            <input type="number" name="age" min="1" max="120" required>
+        </p>
+        <p>
+            <label>Address:</label><br>
+            <textarea name="address" rows="3" cols="50" required></textarea>
+        </p>
+        <p>
+            <label>Phone Number:</label><br>
+            <input type="tel" name="phone" required>
+        </p>
+        <p>
+            <input type="submit" value="Add Entry">
+        </p>
+    </form>
+
+</body>
+</html>
